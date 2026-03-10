@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banker's Algorithm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Banker's Algorithm</h1>
+            <p>Deadlock Avoidance & Resource Allocation</p>
+            <div class="mode-selector">
+                <label>
+                    <input type="radio" name="algorithm-mode" value="safety" checked> Safety Algorithm
+                </label>
+                <label>
+                    <input type="radio" name="algorithm-mode" value="request"> Resource Request Algorithm
+                </label>
+            </div>
+        </header>
+
+        <!-- Configuration -->
+        <section class="config-section">
+            <div class="input-group">
+                <label for="num-processes">Number of Processes</label>
+                <input type="number" id="num-processes" min="1" max="10" value="5">
+            </div>
+            <div class="input-group">
+                <label for="num-resources">Number of Resource Types</label>
+                <input type="number" id="num-resources" min="1" max="10" value="3">
+            </div>
+            <div class="button-group">
+                <button id="generate-tables-btn" class="btn primary">Generate Tables</button>
+                <button id="load-sample-btn" class="btn secondary">Load Sample Data</button>
+            </div>
+        </section>
+
+        <!-- Data Entry (Dynamic) -->
+        <section id="data-entry-section" class="hidden">
+            <div class="tables-container">
+                <div class="table-card">
+                    <h3>Allocation Matrix</h3>
+                    <div id="allocation-table-container"></div>
+                </div>
+                <div class="table-card">
+                    <h3>Max Matrix</h3>
+                    <div id="max-table-container"></div>
+                </div>
+            </div>
+            <div class="resource-container">
+                <div class="table-card">
+                    <h3>Available Resources</h3>
+                    <div id="available-container"></div>
+                </div>
+                <div class="table-card hidden" id="request-input-card">
+                    <h3>Resource Request</h3>
+                    <div class="request-process-selector">
+                        <label for="request-process-id">Process ID (0 to N-1)</label>
+                        <input type="number" id="request-process-id" min="0" value="0">
+                    </div>
+                    <div id="request-container"></div>
+                </div>
+            </div>
+
+            <button id="calculate-btn" class="btn execute">Calculate & Verify</button>
+        </section>
+
+        <!-- Results -->
+        <section id="results-section" class="hidden">
+            <div class="result-card">
+                <h2>Results</h2>
+                <div id="result-status"></div>
+                <div id="result-details"></div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
